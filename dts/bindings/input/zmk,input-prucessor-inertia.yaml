@@ -12,6 +12,12 @@ properties:
     required: true
     const: 0
 
+  track-remainders:
+    type: boolean
+    description: >
+      Indicates that the input listener should provide remainder storage
+      for this processor.
+
   trigger-ms:
     type: int
     default: 30
