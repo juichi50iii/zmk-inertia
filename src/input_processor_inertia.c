@@ -305,24 +305,15 @@ static int inertia_handle_event(
         LOG_DBG("Existing inertia cancelled by manual input");
     }
 
-    /*
-     * Update horizontal or vertical velocity.
-     *
-     * The other axis remains intact because wheel and horizontal-wheel
-     * events may arrive separately as part of the same input report.
-     */
+
     if (event->code == INPUT_REL_HWHEEL) {
         data->state.velocity_x = value;
-
-        data->state.filtered_x =
-            (int16_t)((value + data->state.filtered_x) / 2);
+        data->state.filtered_x = value;
     }
 
     if (event->code == INPUT_REL_WHEEL) {
         data->state.velocity_y = value;
-
-        data->state.filtered_y =
-            (int16_t)((value + data->state.filtered_y) / 2);
+        data->state.filtered_y = value;
     }
 
     /*
