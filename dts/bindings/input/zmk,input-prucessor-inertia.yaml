@@ -1,42 +1,84 @@
-description: ZMK inertial scroll input processor
+description: >
+  ZMK input processor providing velocity-sensitive scroll acceleration,
+  smoothing, and a short inertial tail.
 
 compatible: "zmk,input-processor-inertia"
 
-include: ip_zero_param.yaml
+include: base.yaml
 
 properties:
+  "#input-processor-cells":
+    type: int
+    required: true
+    const: 0
+
   trigger-ms:
     type: int
-    default: 35
+    default: 30
     description: >
-      Delay after the last scroll event before inertial scrolling begins.
+      Delay in milliseconds after the last physical scroll event before
+      inertial scrolling begins.
 
   decay-factor-int:
     type: int
-    default: 85
+    default: 82
     description: >
-      Inertia decay factor expressed as a percentage from 0 to 100.
-      Larger values produce longer inertial scrolling.
+      Percentage of velocity retained on each inertia frame.
+      82 means 82 percent.
 
   report-interval-ms:
     type: int
-    default: 65
+    default: 16
     description: >
       Interval in milliseconds between generated inertia reports.
 
   threshold-start:
     type: int
-    default: 2
+    default: 1
     description: >
-      Minimum absolute scroll delta required to arm inertia.
+      Minimum accelerated scroll velocity required to arm inertia.
 
   threshold-stop:
     type: int
-    default: 0
+    default: 1
     description: >
-      Inertia stops when both scroll axes reach this value or below.
+      Stop inertia when the remaining velocity reaches this value.
+
+  velocity-smoothing-int:
+    type: int
+    default: 70
+    description: >
+      Percentage of the previous measured physical velocity retained by
+      the low-pass filter. Higher values feel smoother but react more slowly.
+
+  acceleration-start:
+    type: int
+    default: 18
+    description: >
+      Physical scroll event rate in events per second where acceleration
+      begins.
+
+  acceleration-end:
+    type: int
+    default: 110
+    description: >
+      Physical scroll event rate in events per second where maximum gain
+      is reached.
+
+  maximum-gain-int:
+    type: int
+    default: 300
+    description: >
+      Maximum acceleration gain expressed as a percentage.
+      100 is 1x, 200 is 2x, and 300 is 3x.
+
+  velocity-reset-ms:
+    type: int
+    default: 180
+    description: >
+      Reset measured physical velocity after this amount of inactivity.
 
   cancel-on-ctrl:
     type: boolean
     description: >
-      Cancels and suppresses inertial scrolling while Ctrl is held.
+      Disable acceleration and inertia while either Ctrl modifier is active.
