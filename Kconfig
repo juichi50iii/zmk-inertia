@@ -1,0 +1,7 @@
+menuconfig ZMK_INERTIA
+    bool "ZMK inertia input processor"
+    default y
+    depends on ZMK_POINTING
+    help
+      Enables inertial scrolling for relative pointing-device
+      scroll events in ZMK.

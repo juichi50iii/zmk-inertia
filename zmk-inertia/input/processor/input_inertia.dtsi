@@ -1,0 +1,13 @@
+/ {
+    zip_inertia: zip_inertia {
+        compatible = "zmk,input-processor-inertia";
+        #input-processor-cells = <0>;
+        status = "okay";
+
+        trigger-ms = <35>;
+        decay-factor-int = <85>;
+        report-interval-ms = <65>;
+        threshold-start = <2>;
+        threshold-stop = <0>;
+    };
+};

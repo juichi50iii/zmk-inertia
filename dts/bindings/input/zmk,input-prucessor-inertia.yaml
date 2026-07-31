@@ -1,0 +1,42 @@
+description: ZMK inertial scroll input processor
+
+compatible: "zmk,input-processor-inertia"
+
+include: ip_zero_param.yaml
+
+properties:
+  trigger-ms:
+    type: int
+    default: 35
+    description: >
+      Delay after the last scroll event before inertial scrolling begins.
+
+  decay-factor-int:
+    type: int
+    default: 85
+    description: >
+      Inertia decay factor expressed as a percentage from 0 to 100.
+      Larger values produce longer inertial scrolling.
+
+  report-interval-ms:
+    type: int
+    default: 65
+    description: >
+      Interval in milliseconds between generated inertia reports.
+
+  threshold-start:
+    type: int
+    default: 2
+    description: >
+      Minimum absolute scroll delta required to arm inertia.
+
+  threshold-stop:
+    type: int
+    default: 0
+    description: >
+      Inertia stops when both scroll axes reach this value or below.
+
+  cancel-on-ctrl:
+    type: boolean
+    description: >
+      Cancels and suppresses inertial scrolling while Ctrl is held.

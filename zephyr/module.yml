@@ -1,0 +1,7 @@
+name: zmk-inertia
+
+build:
+  cmake: .
+  kconfig: Kconfig
+  settings:
+    dts_root: .
